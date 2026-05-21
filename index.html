@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonk 錘子遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔨 捶我 🔨</h1>
+        <div class="score-display">
+            <div class="score-box">
+                <span class="score-label">得分：</span>
+                <span class="score-value" id="scoreDisplay">0</span>
+            </div>
+        </div>
+        <p class="subtitle">上傳兩張照片，然後按按鈕獎勵您的寶貝❤️</p>
+
+        <div class="upload-section">
+            <div class="upload-box">
+                <label for="hammerImage" class="upload-label">
+                    <svg class="arrow-pending" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="10,50 70,20 70,40 90,40 90,60 70,60 70,80" fill="#FF0000"/>
+                    </svg>
+                    <span>📸 點擊上傳拿著錘子的人</span>
+                </label>
+                <input type="file" id="hammerImage" accept="image/*" class="file-input">
+                <div id="hammerPreview" class="preview"></div>
+            </div>
+
+            <div class="upload-box">
+                <label for="targetImage" class="upload-label">
+                    <svg class="arrow-pending" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="10,50 70,20 70,40 90,40 90,60 70,60 70,80" fill="#FF0000"/>
+                    </svg>
+                    <span>📸 點擊上傳被敲的人</span>
+                </label>
+                <input type="file" id="targetImage" accept="image/*" class="file-input">
+                <div id="targetPreview" class="preview"></div>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <div class="game-container">
+                <div class="hammer-container">
+                    <img id="hammer-img" src="" alt="拿著錘子的人" class="hammer-image">
+                    <svg id="hammer" class="hammer-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 錘柄 -->
+                        <rect x="45" y="10" width="10" height="60" fill="#8B4513" rx="5"/>
+                        <!-- 錘頭 -->
+                        <rect x="25" y="5" width="50" height="25" fill="#C0C0C0" rx="3"/>
+                        <!-- 錘頭高光 -->
+                        <rect x="28" y="8" width="44" height="6" fill="#E8E8E8" rx="2"/>
+                        <!-- 錘頭陰影 -->
+                        <rect x="25" y="25" width="50" height="4" fill="#808080" rx="2"/>
+                    </svg>
+                </div>
+
+                <div class="target-container">
+                    <img id="target" src="" alt="被敲的人" class="target-image">
+                    <div id="bonkEffect" class="bonk-effect">BONK!</div>
+                </div>
+            </div>
+
+            <button id="bonkButton" class="bonk-button" disabled>😈 BONK! 😈</button>
+        </div>
+
+        <div class="info-section">
+            <p>💡 提示：上傳兩張圖片後，點擊 BONK 按鈕開始遊戲！</p>
+        </div>
+    </div>
+
+    <!-- Floating messages container -->
+    <div id="floatingMessagesContainer" class="floating-messages-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
